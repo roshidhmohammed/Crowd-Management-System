@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+.rdp-root.teal-date-picker {
+  --rdp-accent-color: #40b8b2;
+  --rdp-accent-background-color: #e4f6f5;
+}
