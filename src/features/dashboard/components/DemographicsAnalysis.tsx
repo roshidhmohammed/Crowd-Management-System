@@ -46,10 +46,9 @@ const lineOptions: ChartOptions<'line'> = {
     x: {
       grid: {
         color: 'rgba(148, 163, 184, 0.12)',
-        borderDash: [2, 3],
         drawTicks: false,
       },
-      border: { display: false },
+      border: { display: false, dash: [2, 3] },
       ticks: {
         autoSkip: true,
         maxTicksLimit: 12,
@@ -73,10 +72,9 @@ const lineOptions: ChartOptions<'line'> = {
       },
       grid: {
         color: 'rgba(148, 163, 184, 0.16)',
-        borderDash: [2, 3],
         drawTicks: false,
       },
-      border: { display: false },
+      border: { display: false, dash: [2, 3] },
       title: {
         display: true,
         text: 'Count',
