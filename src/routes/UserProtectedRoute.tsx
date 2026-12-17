@@ -9,4 +9,4 @@ const UserProtectedRoute = () => {
   return <Outlet />;
 };
 
-export default UserProtectedRoute
+export default UserProtectedRoute;

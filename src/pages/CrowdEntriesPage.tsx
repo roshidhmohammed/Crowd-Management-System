@@ -1,7 +1,7 @@
-import CrowdEntries from '../features/crowdEntries/components/CrowdEntries'
+import CrowdEntries from "../features/crowdEntries/components/CrowdEntries";
 
 const CrowdEntriesPage = () => {
-  return <CrowdEntries />
-}
+  return <CrowdEntries />;
+};
 
-export default CrowdEntriesPage
+export default CrowdEntriesPage;

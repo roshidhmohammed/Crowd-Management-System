@@ -1,6 +1,4 @@
-import Login from '../components/Login'
-
-const LoginLayout = () => {
+const LoginLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div
       className="flex min-h-screen w-full items-center justify-center bg-cover bg-center bg-no-repeat px-6 py-10"
@@ -15,12 +13,10 @@ const LoginLayout = () => {
           <br />
           Crowd Management System
         </h1>
-        <div className="flex justify-center md:justify-end">
-          <Login />
-        </div>
+        <div className="flex justify-center md:justify-end">{children}</div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default LoginLayout
+export default LoginLayout;

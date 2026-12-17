@@ -1,17 +1,17 @@
-export let accessToken: string | null = null
+export let accessToken: string | null = null;
 
 export function setAccessToken(token: string): void {
-  accessToken = token
+  accessToken = token;
 }
 
 export function getAccessToken(): string | null {
-  return accessToken
+  return accessToken;
 }
 
 export function clearAccessToken(): void {
-  accessToken = null
+  accessToken = null;
 }
 
 export function isAuthenticated(): boolean {
-  return Boolean(accessToken)
+  return Boolean(accessToken);
 }

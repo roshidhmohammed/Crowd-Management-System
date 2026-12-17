@@ -1,35 +1,32 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice } from "@reduxjs/toolkit";
 
 type DashboardState = {
-  sidebarOpen: boolean
-  sidebarCollapsed: boolean
-}
+  sidebarOpen: boolean;
+  sidebarCollapsed: boolean;
+};
 
 const initialState: DashboardState = {
   sidebarOpen: false,
   sidebarCollapsed: false,
-}
+};
 
 const dashboardSlice = createSlice({
-  name: 'dashboard',
+  name: "dashboard",
   initialState,
   reducers: {
     openSidebar(state) {
-      state.sidebarOpen = true
+      state.sidebarOpen = true;
     },
     closeSidebar(state) {
-      state.sidebarOpen = false
+      state.sidebarOpen = false;
     },
     toggleSidebarCollapsed(state) {
-      state.sidebarCollapsed = !state.sidebarCollapsed
+      state.sidebarCollapsed = !state.sidebarCollapsed;
     },
   },
-})
+});
 
-export const {
-  openSidebar,
-  closeSidebar,
-  toggleSidebarCollapsed,
-} = dashboardSlice.actions
+export const { openSidebar, closeSidebar, toggleSidebarCollapsed } =
+  dashboardSlice.actions;
 
-export default dashboardSlice.reducer
+export default dashboardSlice.reducer;

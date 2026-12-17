@@ -1,30 +1,22 @@
-import { createContext, useContext, type ReactNode } from 'react'
-import { toast as sonnerToast, Toaster } from 'sonner'
+import { createContext, useContext } from "react";
+import { toast as sonnerToast, Toaster } from "sonner";
+import type { ToastContextValue, ToastProviderProps } from "../../shared/types";
 
-type ToastContextValue = {
-  success: (message: string) => void
-  error: (message: string) => void
-}
-
-const ToastContext = createContext<ToastContextValue | null>(null)
+const ToastContext = createContext<ToastContextValue | null>(null);
 
 const toastContextValue: ToastContextValue = {
   success: (message) => sonnerToast.success(message),
   error: (message) => sonnerToast.error(message),
-}
+};
 
 export function useToast(): ToastContextValue {
-  const context = useContext(ToastContext)
+  const context = useContext(ToastContext);
 
   if (!context) {
-    throw new Error('useToast must be used within ToastProvider.')
+    throw new Error("useToast must be used within ToastProvider.");
   }
 
-  return context
-}
-
-type ToastProviderProps = {
-  children: ReactNode
+  return context;
 }
 
 export default function ToastProvider({ children }: ToastProviderProps) {
@@ -41,14 +33,14 @@ export default function ToastProvider({ children }: ToastProviderProps) {
         toastOptions={{
           classNames: {
             toast:
-              'bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-lg shadow-lg',
-            title: 'font-semibold text-white',
-            description: 'text-zinc-400',
-            actionButton: 'bg-blue-600 text-white',
-            cancelButton: 'bg-zinc-700 text-white',
+              "bg-zinc-900 border border-zinc-800 text-zinc-100 rounded-lg shadow-lg",
+            title: "font-semibold text-white",
+            description: "text-zinc-400",
+            actionButton: "bg-blue-600 text-white",
+            cancelButton: "bg-zinc-700 text-white",
           },
         }}
       />
     </ToastContext.Provider>
-  )
+  );
 }

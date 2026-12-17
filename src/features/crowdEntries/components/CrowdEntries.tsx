@@ -1,19 +1,20 @@
-import { useState } from 'react'
-import { FiCalendar } from 'react-icons/fi'
-import { DayPicker, type DateRange } from 'react-day-picker'
-import 'react-day-picker/style.css'
-import { useAppDispatch, useAppSelector } from '../../../app/store'
-import { setDateRange } from '../slices/dateRangeSlice'
-import CrowdTable from './CrowdTable'
+import { useState } from "react";
+import { FiCalendar } from "react-icons/fi";
+import { DayPicker, type DateRange } from "react-day-picker";
+import "react-day-picker/style.css";
+import { useAppDispatch, useAppSelector } from "../../../app/store";
+import { setDateRange } from "../slices/dateRangeSlice";
+import CrowdTable from "./CrowdTable";
+import Button from "../../../shared/components/Button";
 
 const CrowdEntries = () => {
-  const dispatch = useAppDispatch()
-  const { fromDate, toDate } = useAppSelector((state) => state.dateRange)
-  const [isCalendarOpen, setIsCalendarOpen] = useState(false)
-  const from = fromDate ? new Date(fromDate) : undefined
-  const to = toDate ? new Date(toDate) : undefined
+  const dispatch = useAppDispatch();
+  const { fromDate, toDate } = useAppSelector((state) => state.dateRange);
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const from = fromDate ? new Date(fromDate) : undefined;
+  const to = toDate ? new Date(toDate) : undefined;
   const selectedRange: DateRange | undefined =
-    from || to ? { from, to } : undefined
+    from || to ? { from, to } : undefined;
 
   const handleRangeSelect = (range: DateRange | undefined) => {
     dispatch(
@@ -21,32 +22,32 @@ const CrowdEntries = () => {
         fromDate: range?.from?.toISOString() ?? null,
         toDate: range?.to?.toISOString() ?? null,
       }),
-    )
+    );
 
     if (range?.from && range.to) {
-      setIsCalendarOpen(false)
+      setIsCalendarOpen(false);
     }
-  }
+  };
 
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
   const isToday =
     from?.toDateString() === today.toDateString() &&
-    to?.toDateString() === today.toDateString()
+    to?.toDateString() === today.toDateString();
   const dateLabel = isToday
-    ? 'Today'
+    ? "Today"
     : from && to
       ? `${from.toLocaleDateString()} - ${to.toLocaleDateString()}`
       : from
         ? `${from.toLocaleDateString()} - Select end date`
-        : 'Select date range'
+        : "Select date range";
 
   return (
     <section className="min-h-[calc(100vh-3.5rem)] bg-[#f6f7f9] p-4 sm:p-6 lg:p-8">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-xl font-semibold text-slate-900">Overview</h1>
         <div className="relative">
-          <button
+          <Button
             type="button"
             aria-label="Choose date range"
             aria-expanded={isCalendarOpen}
@@ -55,7 +56,7 @@ const CrowdEntries = () => {
           >
             <FiCalendar size={15} />
             {dateLabel}
-          </button>
+          </Button>
           {isCalendarOpen && (
             <div
               role="dialog"
@@ -74,7 +75,7 @@ const CrowdEntries = () => {
       </div>
       <CrowdTable />
     </section>
-  )
-}
+  );
+};
 
-export default CrowdEntries
+export default CrowdEntries;

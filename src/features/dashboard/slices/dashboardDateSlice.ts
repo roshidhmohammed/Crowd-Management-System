@@ -1,26 +1,26 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export type DashboardDateState = {
-  selectedDate: string | null
-}
+  selectedDate: string | null;
+};
 
-const today = new Date()
-today.setHours(0, 0, 0, 0)
+const today = new Date();
+today.setHours(0, 0, 0, 0);
 
 const initialState: DashboardDateState = {
   selectedDate: today.toISOString(),
-}
+};
 
 const dashboardDateSlice = createSlice({
-  name: 'dashboardDate',
+  name: "dashboardDate",
   initialState,
   reducers: {
     setSelectedDate(state, action: PayloadAction<string | null>) {
-      state.selectedDate = action.payload
+      state.selectedDate = action.payload;
     },
   },
-})
+});
 
-export const { setSelectedDate } = dashboardDateSlice.actions
+export const { setSelectedDate } = dashboardDateSlice.actions;
 
-export default dashboardDateSlice.reducer
+export default dashboardDateSlice.reducer;

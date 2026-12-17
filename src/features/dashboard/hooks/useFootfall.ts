@@ -38,7 +38,7 @@ export function useFootfall() {
     currentRange !== null &&
     previousRange !== null
 
-  const currentQuery = useQuery({
+  const currentFootfallQuery = useQuery({
     queryKey: [
       'footfall',
       siteId,
@@ -55,7 +55,7 @@ export function useFootfall() {
     enabled: canFetch,
   })
 
-  const previousQuery = useQuery({
+  const previousFootfallQuery = useQuery({
     queryKey: [
       'footfall',
       siteId,
@@ -72,8 +72,8 @@ export function useFootfall() {
     enabled: canFetch,
   })
 
-  const currentFootfall = currentQuery.data?.footfall
-  const previousFootfall = previousQuery.data?.footfall
+  const currentFootfall = currentFootfallQuery.data?.footfall
+  const previousFootfall = previousFootfallQuery.data?.footfall
   const percentageChange =
     currentFootfall !== undefined &&
     previousFootfall !== undefined &&
@@ -85,8 +85,8 @@ export function useFootfall() {
 
   return {
     canFetch,
-    currentQuery,
-    previousQuery,
+    currentFootfallQuery,
+    previousFootfallQuery,
     currentFootfall,
     previousFootfall,
     percentageChange,

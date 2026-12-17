@@ -1,108 +1,61 @@
-import {
-  useEffect,
-  useMemo,
-  useState,
-  type PropsWithChildren,
-} from 'react'
-import { io } from 'socket.io-client'
-import { getAccessToken } from '../../features/auth/services/authToken'
-import {
-  LiveAlertsContext,
-  SocketContext,
-  type LiveAlert,
-} from './socketContext'
+import { useEffect, useMemo, useState, type PropsWithChildren } from "react";
+import { io } from "socket.io-client";
+import { getAccessToken } from "../../features/auth/services/authToken";
+import { LiveAlertsContext, SocketContext } from "./socketContext";
+import type { LiveAlert } from "../../shared/types";
+import { parseAlert } from "../../shared/utils/alert";
 
-const MAX_LIVE_ALERTS = 30
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
-}
-
-function parseAlert(payload: unknown): LiveAlert | null {
-  if (!isRecord(payload)) {
-    return null
-  }
-
-  const { eventId, ts, direction, personName, siteId, siteName, zoneId, zoneName, severity } =
-    payload
-
-  if (
-    typeof eventId !== 'string' ||
-    typeof ts !== 'number' ||
-    !Number.isFinite(ts) ||
-    typeof direction !== 'string' ||
-    typeof personName !== 'string' ||
-    typeof siteId !== 'string' ||
-    typeof siteName !== 'string' ||
-    typeof zoneId !== 'string' ||
-    typeof zoneName !== 'string' ||
-    typeof severity !== 'string'
-  ) {
-    return null
-  }
-
-  return {
-    eventId,
-    ts,
-    direction,
-    personName,
-    siteId,
-    siteName,
-    zoneId,
-    zoneName,
-    severity,
-  }
-}
+const MAX_LIVE_ALERTS = 30;
 
 function getSocketConfig() {
-  const configuredApiUrl = import.meta.env.VITE_API_BACKEND_URL?.trim()
+  const configuredApiUrl = import.meta.env.VITE_API_BACKEND_URL?.trim();
   if (!configuredApiUrl) {
-    throw new Error('VITE_API_BACKEND_URL is required for Socket.IO.')
+    throw new Error("BACKEND_URL is required for Socket.IO.");
   }
 
-  const normalizedApiUrl = configuredApiUrl.replace(/\/+$/, '')
+  const normalizedApiUrl = configuredApiUrl.replace(/\/+$/, "");
   const apiUrl = /\/api$/i.test(normalizedApiUrl)
     ? new URL(normalizedApiUrl)
-    : new URL(`${normalizedApiUrl}/api`)
+    : new URL(`${normalizedApiUrl}/api`);
 
-  return { url: apiUrl.origin }
+  return { url: apiUrl.origin };
 }
 
 export function SocketProvider({ children }: PropsWithChildren) {
-  const [alerts, setAlerts] = useState<LiveAlert[]>([])
+  const [alerts, setAlerts] = useState<LiveAlert[]>([]);
   const socket = useMemo(() => {
-    const config = getSocketConfig()
+    const config = getSocketConfig();
 
     return io(config.url, {
       autoConnect: false,
-      path: '/socket.io',
+      path: "/socket.io",
       auth: (callback) => callback({ token: getAccessToken() }),
-    })
-  }, [])
+    });
+  }, []);
 
   useEffect(() => {
     const handleAlert = (payload: unknown) => {
-      const alert = parseAlert(payload)
+      const alert = parseAlert(payload);
       if (!alert) {
-        console.error('Received an invalid alert event payload.')
-        return
+        console.error("Received an invalid alert event payload.");
+        return;
       }
 
       setAlerts((current) =>
         [alert, ...current.filter((item) => item.eventId !== alert.eventId)]
           .sort((left, right) => right.ts - left.ts)
           .slice(0, MAX_LIVE_ALERTS),
-      )
-    }
+      );
+    };
 
-    socket.on('alert', handleAlert)
-    socket.connect()
+    socket.on("alert", handleAlert);
+    socket.connect();
 
     return () => {
-      socket.off('alert', handleAlert)
-      socket.disconnect()
-    }
-  }, [socket])
+      socket.off("alert", handleAlert);
+      socket.disconnect();
+    };
+  }, [socket]);
 
   return (
     <SocketContext.Provider value={socket}>
@@ -110,5 +63,5 @@ export function SocketProvider({ children }: PropsWithChildren) {
         {children}
       </LiveAlertsContext.Provider>
     </SocketContext.Provider>
-  )
+  );
 }

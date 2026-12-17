@@ -1,9 +1,14 @@
-import LoginLayout from '../features/auth/layouts/LoginLayout'
+import Login from "../features/auth/components/Login";
+import LoginLayout from "../features/auth/layouts/LoginLayout";
 
 const LoginPage = () => {
   return (
-    <div><LoginLayout /></div>
-  )
-}
+    <div>
+      <LoginLayout>
+        <Login />
+      </LoginLayout>
+    </div>
+  );
+};
 
-export default LoginPage
+export default LoginPage;

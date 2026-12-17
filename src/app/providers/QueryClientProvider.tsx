@@ -1,5 +1,8 @@
-import { QueryClient, QueryClientProvider as TanstackQueryClientProvider } from '@tanstack/react-query'
-import type { ReactNode } from 'react'
+import {
+  QueryClient,
+  QueryClientProvider as TanstackQueryClientProvider,
+} from "@tanstack/react-query";
+import type { ReactNode } from "react";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -8,14 +11,14 @@ const queryClient = new QueryClient({
       staleTime: 30_000,
     },
   },
-})
+});
 
 const QueryClientProvider = ({ children }: { children: ReactNode }) => {
   return (
     <TanstackQueryClientProvider client={queryClient}>
       {children}
     </TanstackQueryClientProvider>
-  )
-}
+  );
+};
 
-export default QueryClientProvider
+export default QueryClientProvider;

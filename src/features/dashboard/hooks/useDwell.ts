@@ -24,7 +24,7 @@ export function useDwell() {
     currentRange !== null &&
     previousRange !== null
 
-  const currentQuery = useQuery({
+  const currentDwell = useQuery({
     queryKey: ['dwell', siteId, currentRange?.fromUtc, currentRange?.toUtc],
     queryFn: () => {
       if (siteId === null || currentRange === null) {
@@ -36,7 +36,7 @@ export function useDwell() {
     enabled: canFetch,
   })
 
-  const previousQuery = useQuery({
+  const previousDwell = useQuery({
     queryKey: ['dwell', siteId, previousRange?.fromUtc, previousRange?.toUtc],
     queryFn: () => {
       if (siteId === null || previousRange === null) {
@@ -48,8 +48,8 @@ export function useDwell() {
     enabled: canFetch,
   })
 
-  const currentAverage = currentQuery.data?.avgDwellMinutes
-  const previousAverage = previousQuery.data?.avgDwellMinutes
+  const currentAverage = currentDwell.data?.avgDwellMinutes
+  const previousAverage = previousDwell.data?.avgDwellMinutes
   const percentageChange =
     currentAverage !== undefined &&
     previousAverage !== undefined &&
@@ -61,8 +61,8 @@ export function useDwell() {
 
   return {
     canFetch,
-    currentQuery,
-    previousQuery,
+    currentDwell,
+    previousDwell,
     currentAverage,
     previousAverage,
     percentageChange,
