@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useAppSelector } from '../../../app/store'
 import { fetchOccupancy } from '../services/fetchOccupancy'
+import { getDayRangeInTimezone } from '../utils/getDayRangeInTimezone'
 
 export function useOccupancy() {
   const selectedSite = useAppSelector((state) => state.selectedSite.item)
@@ -31,12 +32,31 @@ export function useOccupancy() {
 
   const query = useQuery({
     queryKey: ['occupancy', siteId, fromUtc, toUtc],
-    queryFn: () => {
-      if (siteId === null || fromUtc === null || toUtc === null) {
+    queryFn: async () => {
+      if (
+        siteId === null ||
+        fromUtc === null ||
+        toUtc === null ||
+        selected === null
+      ) {
         throw new Error('Select a site and date to load occupancy.')
       }
 
-      return fetchOccupancy({ siteId, fromUtc, toUtc })
+      const request = { siteId, fromUtc, toUtc }
+      const initialResponse = await fetchOccupancy(request)
+      const siteLocalRange = getDayRangeInTimezone(
+        selected,
+        initialResponse.timezone,
+      )
+
+      if (
+        siteLocalRange.fromUtc === fromUtc &&
+        siteLocalRange.toUtc === toUtc
+      ) {
+        return initialResponse
+      }
+
+      return fetchOccupancy({ siteId, ...siteLocalRange })
     },
     enabled,
   })

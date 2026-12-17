@@ -27,7 +27,7 @@ ChartJS.register(
   Legend,
 )
 
-const labels = Array.from({ length: 11 }, (_, index) => `${index + 8}:00`)
+const labels = Array.from({ length: 24 }, (_, hour) => `${hour}:00`)
 
 const currentTimeMarker = (isToday: boolean): Plugin<'line'> => ({
   id: 'currentTimeMarker',
@@ -36,33 +36,34 @@ const currentTimeMarker = (isToday: boolean): Plugin<'line'> => ({
       return
     }
 
-    const now = new Date()
-    const hourPosition = now.getHours() + now.getMinutes() / 60 - 8
-    if (hourPosition < 0 || hourPosition > labels.length - 1) {
-      return
-    }
-
-    const xPosition = chart.scales.x.getPixelForValue(hourPosition)
     const { top, bottom } = chart.chartArea
     const context = chart.ctx
+    const now = new Date()
+    const hourPosition = Math.max(
+      0,
+      Math.min(now.getHours() + now.getMinutes() / 60, labels.length - 1),
+    )
+    const currentTimeX = chart.scales.x.getPixelForValue(hourPosition)
 
     context.save()
     context.strokeStyle = '#c6201a'
     context.lineWidth = 1
     context.setLineDash([3, 3])
     context.beginPath()
-    context.moveTo(xPosition, top)
-    context.lineTo(xPosition, bottom)
+    context.moveTo(currentTimeX, top)
+    context.lineTo(currentTimeX, bottom)
     context.stroke()
     context.setLineDash([])
 
     context.fillStyle = '#c6201a'
-    context.fillRect(xPosition - 8, top - 18, 16, 18)
+    context.fillRect(currentTimeX - 8, top - 30, 16, 28)
     context.fillStyle = '#ffffff'
     context.font = 'bold 8px sans-serif'
     context.textAlign = 'center'
     context.textBaseline = 'middle'
-    context.fillText('live', xPosition, top - 9)
+    context.translate(currentTimeX, top - 16)
+    context.rotate(-Math.PI / 2)
+    context.fillText('LIVE', 0, 0)
     context.restore()
   },
 })
@@ -76,7 +77,7 @@ const chartOptions: ChartOptions<'line'> = {
   },
   layout: {
     padding: {
-      top: 20,
+      top: 34,
       right: 6,
       left: 2,
     },
@@ -108,6 +109,7 @@ const chartOptions: ChartOptions<'line'> = {
       border: { display: false, dash: [2, 3] },
       ticks: {
         autoSkip: false,
+        maxTicksLimit: labels.length,
         maxRotation: 0,
         color: '#737373',
         font: { size: 10 },
@@ -193,6 +195,7 @@ const OverallOccupancyChart = () => {
         ) : (
           <div className="h-52 w-full sm:h-56">
             <Line
+              key={occupancyQuery.isSelectedDateToday ? 'today' : 'historical'}
               data={data}
               options={chartOptions}
               plugins={
@@ -200,7 +203,7 @@ const OverallOccupancyChart = () => {
                   ? [currentTimeMarker(true)]
                   : []
               }
-              aria-label="Overall occupancy by time from 8 AM to 6 PM"
+              aria-label="Overall occupancy by hour from midnight to 11 PM"
               role="img"
             />
           </div>

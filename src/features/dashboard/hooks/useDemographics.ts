@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useAppSelector } from '../../../app/store'
 import { fetchDemographics } from '../services/fetchDemographics'
+import { getDayRangeInTimezone } from '../utils/getDayRangeInTimezone'
 
 export function useDemographics() {
   const selectedSite = useAppSelector((state) => state.selectedSite.item)
@@ -28,12 +29,31 @@ export function useDemographics() {
 
   const query = useQuery({
     queryKey: ['demographics', siteId, fromUtc, toUtc],
-    queryFn: () => {
-      if (siteId === null || fromUtc === null || toUtc === null) {
+    queryFn: async () => {
+      if (
+        siteId === null ||
+        fromUtc === null ||
+        toUtc === null ||
+        selected === null
+      ) {
         throw new Error('Select a site and date to load demographics.')
       }
 
-      return fetchDemographics({ siteId, fromUtc, toUtc })
+      const request = { siteId, fromUtc, toUtc }
+      const initialResponse = await fetchDemographics(request)
+      const siteLocalRange = getDayRangeInTimezone(
+        selected,
+        initialResponse.timezone,
+      )
+
+      if (
+        siteLocalRange.fromUtc === fromUtc &&
+        siteLocalRange.toUtc === toUtc
+      ) {
+        return initialResponse
+      }
+
+      return fetchDemographics({ siteId, ...siteLocalRange })
     },
     enabled,
   })

@@ -118,7 +118,30 @@ const Widget = () => {
       ? liveOccupancy.error
       : liveOccupancy.isStarting
         ? 'Starting live occupancy...'
-        : 'Live updates'
+        : liveOccupancy.occupancy === null
+          ? 'Waiting for live occupancy...'
+          : liveOccupancy.comparisonQuery.isLoading
+            ? 'Comparing with yesterday at this time...'
+            : liveOccupancy.comparisonQuery.isError
+              ? getApiErrorMessage(
+                  liveOccupancy.comparisonQuery.error,
+                  'Unable to compare with yesterday at this time.',
+                )
+              : !liveOccupancy.hasPreviousOccupancy
+                ? 'No occupancy data yesterday at this time.'
+                : liveOccupancy.percentageChange === null
+                  ? 'Unable to compare with zero occupancy yesterday.'
+                  : liveOccupancy.percentageChange === 0
+                    ? '0% Same as yesterday at this time'
+                    : `${Math.abs(liveOccupancy.percentageChange).toFixed(1).replace(/\.0$/, '')}% ${
+                        liveOccupancy.percentageChange > 0 ? 'Higher' : 'Lower'
+                      } than yesterday at this time`
+  const liveOccupancyTrend =
+    liveOccupancy.percentageChange === null
+      ? 'neutral'
+      : liveOccupancy.percentageChange < 0
+        ? 'down'
+        : 'up'
 
   return (
     <section className="bg-[#f6f7f9] p-4 sm:p-6 lg:p-8">
@@ -163,7 +186,7 @@ const Widget = () => {
                 : new Intl.NumberFormat().format(liveOccupancy.occupancy)
             }
             change={liveOccupancyChange}
-            trend="neutral"
+            trend={liveOccupancyTrend}
             className="sm:pl-0"
           />
           <Metric

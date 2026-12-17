@@ -47,6 +47,11 @@ const Navbar = () => {
   const alerts = useLiveAlerts()
   const { items: sites, status, error } = useSites()
   const selectedSite = useAppSelector((state) => state.selectedSite.item)
+  const selectedSiteId = selectedSite?.siteId ?? selectedSite?.id
+  const siteAlerts =
+    selectedSiteId === undefined
+      ? []
+      : alerts.filter((alert) => alert.siteId === String(selectedSiteId))
   const [isAlertsOpen, setIsAlertsOpen] = useState(false)
   const notificationRef = useRef<HTMLDivElement>(null)
   const selectedSiteIndex = selectedSite ? sites.indexOf(selectedSite) : -1
@@ -162,9 +167,9 @@ const Navbar = () => {
             className="relative flex h-9 w-9 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100"
           >
             <FiBell size={18} />
-            {alerts.length > 0 && (
+            {siteAlerts.length > 0 && (
               <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-semibold text-white">
-                {alerts.length}
+                {siteAlerts.length}
               </span>
             )}
           </button>
@@ -187,13 +192,13 @@ const Navbar = () => {
                 </button>
               </header>
               <div className="overflow-y-auto p-2">
-                {alerts.length === 0 ? (
+                {siteAlerts.length === 0 ? (
                   <p className="px-2 py-8 text-center text-xs text-slate-500">
-                    No live alerts yet.
+                    No live alerts for this site yet.
                   </p>
                 ) : (
                   <ul className="space-y-2">
-                    {alerts.map((alert) => {
+                    {siteAlerts.map((alert) => {
                       const action =
                         alert.direction.toLowerCase() === 'entry'
                           ? 'Entered'

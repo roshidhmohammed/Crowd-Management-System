@@ -50,8 +50,8 @@ const lineOptions: ChartOptions<'line'> = {
       },
       border: { display: false, dash: [2, 3] },
       ticks: {
-        autoSkip: true,
-        maxTicksLimit: 12,
+        autoSkip: false,
+        maxTicksLimit: 24,
         maxRotation: 0,
         color: '#737373',
         font: { size: 10 },
