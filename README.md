@@ -1,75 +1,64 @@
-# React + TypeScript + Vite
+# Crowd Management Software
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
 
-Currently, two official plugins are available:
+A real-time crowd monitoring and analytics platform designed to help organizations manage visitor flow, monitor venue occupancy, and make data-driven operational decisions. The system provides a unified dashboard to visualize live occupancy, daily footfall, average dwell time, demographic insights, and historical crowd trends.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Built with a responsive and intuitive interface, the platform integrates backend REST APIs and Socket.IO to deliver real-time occupancy updates and instant entry/exit alerts. It also features a paginated visitor records table, enabling stakeholders to inspect individual entry and exit activities, track dwell times, and monitor visitors currently inside the venue.
 
-## React Compiler
+## Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Secure Authentication:** Dedicated login experience with protected routes.
+- **Live Occupancy Monitoring:** Real-time occupancy updates using Socket.IO.
+- **Analytics Dashboard:** Today's footfall, average dwell time, and occupancy insights.
+- **Interactive Visualizations:** Occupancy and demographic trends over time.
+- **Real-Time Alerts:** Instant notifications for visitor entry and exit events.
+- **Visitor Tracking:** Detailed entry/exit records with gender and dwell time.
+- **Responsive UI:** Optimized experience across desktop screen sizes.
 
-## Expanding the ESLint configuration
+## Run Locally
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js 20.19+ or 22.12+
+- npm
+- A running Crowd Management backend that provides the REST API and Socket.IO service
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Setup
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Clone the repository and open the frontend project directory:
 
-```
+   ```sh
+   cd crowd-management-system-frontend
+   ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+2. Install dependencies:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+   ```sh
+   npm install
+   ```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. Create a `.env.local` file in the project root and configure the backend URL:
 
+   ```env
+   VITE_API_BACKEND_URL=http://localhost:3000
+   ```
+
+   Replace `3000` with the port where your backend is running. The URL can include `/api` if your backend uses that base path. The frontend uses this setting for both REST API requests and the Socket.IO connection.
+
+4. Start the development server:
+
+   ```sh
+   npm run dev
+   ```
+
+5. Open the local URL printed by Vite in your browser. Sign in with an account configured in the backend.
+
+## Available Commands
+
+```sh
+npm run dev      # Start the Vite development server
+npm run build    # Type-check and create a production build
+npm run preview  # Preview the production build locally
+npm run lint     # Run ESLint
 ```
